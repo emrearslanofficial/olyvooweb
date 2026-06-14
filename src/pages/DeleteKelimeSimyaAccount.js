@@ -29,7 +29,7 @@ const DeleteKelimeAccount = () => {
           />
         </div>
 
-        <h1 className="text-3xl font-bold mb-3">Kelime Simyası: Harf Birleştir Request Account Deletion</h1>
+        <h1 className="text-3xl font-bold mb-3">Kelime Simyası: Harf Birleştir – Account Deletion</h1>
         <p className="text-gray-300 mb-8">
           Please fill out the form below to permanently delete your <strong>Kelime Simyası: Harf Birleştir</strong> account and all related data.  
           Make sure to use the same email address linked to your account.

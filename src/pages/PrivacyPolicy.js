@@ -45,13 +45,14 @@ const PrivacyPolicy = () => {
         </div>
         <div className="flex items-center gap-2 mb-10 text-gray-500 text-sm">
           <ShieldCheck size={15} />
-          <span>Last updated: May 10, 2025</span>
+          <span>Last updated: June 14, 2026</span>
         </div>
 
         <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
           <p className="text-gray-400 text-sm leading-relaxed mb-8">
             This Privacy Policy describes how Emmedya collects, uses, and protects user data within the{" "}
-            <strong className="text-white">Olyvoo</strong> and{" "}
+            <strong className="text-white">Olyvoo</strong>,{" "}
+            <strong className="text-white">BilBileBilirsen Bilgi Yarışı</strong>, and{" "}
             <strong className="text-white">Kelime Simyası: Harf Birleştir</strong> applications. By using our
             applications, you agree to the terms described in this policy.
           </p>
