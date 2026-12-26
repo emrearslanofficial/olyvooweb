@@ -58,7 +58,7 @@ export const FounderPassCard = ({ pass, isTr }) => {
       <div className="flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-[10px] font-display font-extrabold uppercase tracking-wider text-gold">
           <Award size={13} />
-          {isTr ? "KURUCU GEZGİN KARTI" : "FOUNDER TRAVELER PASS"}
+          {isTr ? "ERKEN ERİŞİM BİLETİ" : "EARLY ACCESS PASS"}
         </span>
         {pass.position ? (
           <span className="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-[11px] font-mono font-bold">
@@ -69,8 +69,8 @@ export const FounderPassCard = ({ pass, isTr }) => {
 
       <p className="text-xs text-ink leading-relaxed">
         {isTr
-          ? `Harika! Listedesin. Lansman günü +500 Coin ve özel Kurucu rozeti seni bekliyor. Arkadaşını davet ederek her kayıt için 5 sıra öne geç!`
-          : `You're in! +500 Coins and the exclusive Founder badge await at launch. Each friend you invite jumps you 5 spots ahead!`}
+          ? `Harika! Listedesin. Uygulama çıktığında bu e-postayla kayıt olduğunda +500 Coin otomatik hesabına tanımlanır. Arkadaşını davet ederek her kayıt için 5 sıra öne geç!`
+          : `You're in! Register with this email when Olyvoo launches and +500 Coins will be credited automatically. Each friend you invite jumps you 5 spots ahead!`}
       </p>
 
       <div className="flex items-center gap-2 rounded-xl bg-canvas border border-borderSlate px-3 py-2">
@@ -188,7 +188,7 @@ export const WaitlistForm = ({ onSuccess }) => {
           signal: ctrl.signal,
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
-            _subject: `[Olyvoo Founder Waitlist] ${cleaned}${refUsed ? ` (ref: ${refUsed})` : ""}`,
+            _subject: `[Olyvoo Early Access] ${cleaned}${refUsed ? ` (ref: ${refUsed})` : ""}`,
             _template: "table",
             _captcha: "false",
             _honey: "",

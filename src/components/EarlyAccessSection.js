@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Award, Sparkles, Users } from "lucide-react";
+import { Sparkles, Users, ArrowUpRight } from "lucide-react";
 import MotionWrapper from "./MotionWrapper";
 import { WaitlistForm } from "./DownloadModal";
 import { STORE_CONFIG } from "../config/storeConfig";
@@ -39,8 +39,8 @@ const EarlyAccessSection = () => {
             <div className="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-6 space-y-3 text-start">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-[11px] font-display font-bold uppercase tracking-wider">
-                  <Award size={13} />
-                  <span>{isTr ? "Erken Kayıt · Kurucu Programı" : "Early Access · Founder Program"}</span>
+                  <Sparkles size={13} />
+                  <span>{isTr ? "Erken Kayıt · +500 Coin Bonusu" : "Early Access · +500 Bonus Coins"}</span>
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
                   {isTr
@@ -49,17 +49,17 @@ const EarlyAccessSection = () => {
                 </h2>
                 <p className="text-sm text-inkMuted leading-relaxed">
                   {isTr
-                    ? "İlk kayıt olan Kurucu Gezginler özel profil rozeti ve açılış bonusu kazanır. Sana özel davet linkini paylaş, her arkadaşında 5 sıra öne geç."
-                    : "Founding travelers unlock an exclusive profile badge and launch bonus coins. Share your referral link to jump 5 spots ahead per invite."}
+                    ? "Uygulama çıktığında kayıt olduğun bu e-posta ile hesap açtığın an +500 Coin otomatik hesabına eklenir. Davet linkini paylaş, her arkadaşında 5 sıra öne geç."
+                    : "Sign up in the app with the same email at launch and +500 bonus coins are credited automatically. Share your invite link to move up 5 spots per friend."}
                 </p>
                 <div className="flex flex-wrap gap-4 pt-1 text-xs font-semibold text-inkMuted">
                   <span className="inline-flex items-center gap-1.5 text-emerald">
                     <Sparkles size={14} />
-                    {isTr ? "+500 Lansman Coin" : "+500 Launch Coins"}
+                    {isTr ? "+500 Otomatik Coin" : "+500 Auto Bonus Coins"}
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-gold">
-                    <Award size={14} />
-                    {isTr ? "Kurucu Rozeti" : "Founder Badge"}
+                    <ArrowUpRight size={14} />
+                    {isTr ? "Davet Başına +5 Sıra" : "+5 Spots per Invite"}
                   </span>
                   {total > 0 && (
                     <span className="inline-flex items-center gap-1.5 text-brandBlueLight">
