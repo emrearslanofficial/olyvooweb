@@ -6,6 +6,7 @@ export const STORE_CONFIG = {
   PLAY_STORE_URL: "",
   SMART_DOWNLOAD_URL: "https://olyvoo.com/go",
   SITE_URL: "https://olyvoo.com",
+  WAITLIST_API_BASE: "https://notvoo-api.emmedya.com.tr",
   ANDROID_PACKAGE: "com.olyvoo.app",
   IOS_BUNDLE_ID: "com.olyvoo.olyvoo",
   IOS_TEAM_ID: "BAM3497C4K",

@@ -37,6 +37,12 @@ const Footer = () => {
             <Link to="/go" className="hover:text-ink transition-colors">
               {t.footer.smartLink}
             </Link>
+            <Link to="/idioms" className="hover:text-ink transition-colors">
+              Idioms
+            </Link>
+            <Link to="/press" className="hover:text-ink transition-colors">
+              Press Kit
+            </Link>
             <Link to="/safety" className="hover:text-ink transition-colors">
               {t.footer.safety}
             </Link>

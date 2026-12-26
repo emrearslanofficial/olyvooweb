@@ -1,31 +1,137 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, CheckCircle2, Mail, Loader2, AlertCircle, Smartphone, Clock } from "lucide-react";
+import {
+  X,
+  Mail,
+  Loader2,
+  AlertCircle,
+  Smartphone,
+  Clock,
+  Copy,
+  Check,
+  Award,
+} from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { STORE_CONFIG, hasAnyStoreLive } from "../config/storeConfig";
 import { useLanguage } from "../context/LanguageContext";
 
 const NOTIFY_COOLDOWN_KEY = "olyvoo_waitlist_last";
-const COOLDOWN_MS = 30000;
+const FOUNDER_PASS_KEY = "olyvoo_founder_pass";
+const COOLDOWN_MS = 25000;
 
-export const DownloadPanel = ({ compact = false }) => {
+function readRefFromUrl() {
+  if (typeof window === "undefined") return "";
+  try {
+    const params = new URLSearchParams(window.location.search);
+    return (params.get("ref") || "").trim().toUpperCase().slice(0, 12);
+  } catch {
+    return "";
+  }
+}
+
+function makeLocalRefCode(email) {
+  const clean = (email.split("@")[0] || "OLY").replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 3) || "OLY";
+  const buf = new Uint32Array(1);
+  if (typeof window !== "undefined" && window.crypto?.getRandomValues) {
+    window.crypto.getRandomValues(buf);
+  } else {
+    buf[0] = Date.now() >>> 0;
+  }
+  const num = String((buf[0] % 900) + 100);
+  return `${clean}${num}`;
+}
+
+export const FounderPassCard = ({ pass, isTr }) => {
+  const [copied, setCopied] = useState(false);
+  const inviteUrl = `https://olyvoo.com/?ref=${pass.referralCode}`;
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(inviteUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {}
+  };
+
+  return (
+    <div className="rounded-2xl bg-gradient-to-br from-[#161922] via-[#12141A] to-[#0D0F14] border border-gold/45 p-4 space-y-3 text-start">
+      <div className="flex items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 text-[10px] font-display font-extrabold uppercase tracking-wider text-gold">
+          <Award size={13} />
+          {isTr ? "KURUCU GEZGİN KARTI" : "FOUNDER TRAVELER PASS"}
+        </span>
+        {pass.position ? (
+          <span className="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-[11px] font-mono font-bold">
+            #{pass.position}
+          </span>
+        ) : null}
+      </div>
+
+      <p className="text-xs text-ink leading-relaxed">
+        {isTr
+          ? `Harika! Listedesin. Lansman günü +500 Coin ve özel Kurucu rozeti seni bekliyor. Arkadaşını davet ederek her kayıt için 5 sıra öne geç!`
+          : `You're in! +500 Coins and the exclusive Founder badge await at launch. Each friend you invite jumps you 5 spots ahead!`}
+      </p>
+
+      <div className="flex items-center gap-2 rounded-xl bg-canvas border border-borderSlate px-3 py-2">
+        <span className="text-[11px] font-mono text-brandBlueLight truncate flex-1" dir="ltr">
+          {inviteUrl}
+        </span>
+        <button
+          type="button"
+          onClick={copyLink}
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brandBlue hover:bg-brandBlueHover text-white text-[11px] font-bold shrink-0 transition-colors"
+        >
+          {copied ? <Check size={12} /> : <Copy size={12} />}
+          <span>{copied ? (isTr ? "Kopyalandı" : "Copied") : (isTr ? "Kopyala" : "Copy")}</span>
+        </button>
+      </div>
+
+      {typeof pass.referralsCount === "number" && (
+        <div className="flex items-center justify-between text-[11px] text-inkSubtle">
+          <span>
+            {isTr ? "Davet edilen arkadaş:" : "Friends invited:"}{" "}
+            <strong className="text-emerald">{pass.referralsCount}</strong>
+          </span>
+          {pass.totalWaitlist ? (
+            <span>
+              {isTr ? "Toplam liste:" : "Total waitlist:"}{" "}
+              <strong className="text-ink">{pass.totalWaitlist}</strong>
+            </span>
+          ) : null}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export const WaitlistForm = ({ onSuccess }) => {
   const { lang, t } = useLanguage();
   const d = t.download;
-  const anyLive = hasAnyStoreLive();
+  const isTr = lang === "tr";
 
   const [email, setEmail] = useState("");
   const [honeypot, setHoneypot] = useState("");
-  const [status, setStatus] = useState("idle"); // idle | loading | success | error
+  const [status, setStatus] = useState("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [pass, setPass] = useState(null);
+  const [refUsed, setRefUsed] = useState("");
+
+  useEffect(() => {
+    setRefUsed(readRefFromUrl());
+    try {
+      const saved = localStorage.getItem(FOUNDER_PASS_KEY);
+      if (saved) setPass(JSON.parse(saved));
+    } catch {}
+  }, []);
 
   const handleNotify = async (e) => {
     e.preventDefault();
-    const cleaned = email.trim();
+    const cleaned = email.trim().toLowerCase();
     if (!cleaned || status === "loading") return;
 
     if (honeypot.trim() !== "") {
       setStatus("success");
-      setEmail("");
       return;
     }
 
@@ -36,48 +142,150 @@ export const DownloadPanel = ({ compact = false }) => {
         setStatus("error");
         return;
       }
-    } catch (_) {}
+    } catch {}
 
     setStatus("loading");
     setErrorMsg("");
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 12000);
+
+    let founderResult = null;
+
+    // 1. Try real Go Backend waitlist API first
+    if (STORE_CONFIG.WAITLIST_API_BASE) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 7000);
+      try {
+        const res = await fetch(`${STORE_CONFIG.WAITLIST_API_BASE}/public/waitlist`, {
+          method: "POST",
+          signal: ctrl.signal,
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ email: cleaned, lang, ref: refUsed }),
+        });
+        if (res.ok) {
+          const j = await res.json();
+          founderResult = {
+            email: j.email || cleaned,
+            position: j.position,
+            referralCode: j.referralCode,
+            referralsCount: j.referralsCount ?? 0,
+            totalWaitlist: j.totalWaitlist,
+            mode: "db",
+          };
+        }
+      } catch {
+        // Fallback below if backend route isn't deployed yet
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // 2. Fallback to FormSubmit email so signup never fails
+    if (!founderResult) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 12000);
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${STORE_CONFIG.SUPPORT_EMAIL}`, {
+          method: "POST",
+          signal: ctrl.signal,
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            _subject: `[Olyvoo Founder Waitlist] ${cleaned}${refUsed ? ` (ref: ${refUsed})` : ""}`,
+            _template: "table",
+            _captcha: "false",
+            _honey: "",
+            email: cleaned,
+            Davet_Kodu: refUsed || "-",
+            Dil: lang,
+            Tarih: new Date().toISOString(),
+          }),
+        });
+        if (!res.ok) throw new Error("Request failed");
+        founderResult = {
+          email: cleaned,
+          referralCode: makeLocalRefCode(cleaned),
+          mode: "email",
+        };
+      } catch {
+        setErrorMsg(d.notifyError);
+        setStatus("error");
+        return;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
 
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${STORE_CONFIG.SUPPORT_EMAIL}`, {
-        method: "POST",
-        signal: controller.signal,
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          _subject: `[Olyvoo Early Access] Launch Notify (${cleaned})`,
-          _template: "table",
-          _captcha: "false",
-          _honey: "",
-          email: cleaned,
-          Kaynak: "olyvoo.com Download Modal / Smart Link",
-          Dil: lang,
-          Tarih: new Date().toISOString(),
-        }),
-      });
+      sessionStorage.setItem(NOTIFY_COOLDOWN_KEY, String(Date.now()));
+      localStorage.setItem(FOUNDER_PASS_KEY, JSON.stringify(founderResult));
+    } catch {}
 
-      if (!res.ok) throw new Error("Request failed");
-
-      try {
-        sessionStorage.setItem(NOTIFY_COOLDOWN_KEY, String(Date.now()));
-      } catch (_) {}
-
-      setStatus("success");
-      setEmail("");
-    } catch (_) {
-      setErrorMsg(d.notifyError);
-      setStatus("error");
-    } finally {
-      clearTimeout(timer);
-    }
+    setPass(founderResult);
+    setStatus("success");
+    setEmail("");
+    if (onSuccess) onSuccess(founderResult);
   };
+
+  if (pass) {
+    return <FounderPassCard pass={pass} isTr={isTr} />;
+  }
+
+  return (
+    <form onSubmit={handleNotify} className="space-y-2.5">
+      <input
+        type="text"
+        name="_honey"
+        value={honeypot}
+        onChange={(e) => setHoneypot(e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        className="hidden"
+        aria-hidden="true"
+      />
+      {refUsed && (
+        <div className="text-[11px] text-gold font-semibold">
+          {isTr
+            ? `Davet kodu uygulandı: ${refUsed}`
+            : `Invite code applied: ${refUsed}`}
+        </div>
+      )}
+      <div className="flex flex-col sm:flex-row gap-2">
+        <input
+          type="email"
+          required
+          maxLength={140}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder={d.notifyPlaceholder}
+          className="flex-1 bg-canvas border border-borderSlate focus:border-brandBlue rounded-xl px-3.5 py-2.5 text-sm text-ink placeholder:text-inkSubtle outline-none transition-colors"
+        />
+        <button
+          type="submit"
+          disabled={status === "loading"}
+          className="inline-flex items-center justify-center gap-2 bg-brandBlue hover:bg-brandBlueHover disabled:opacity-60 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition-colors shadow-glowBlue shrink-0"
+        >
+          {status === "loading" ? (
+            <>
+              <Loader2 size={14} className="animate-spin" />
+              <span>{d.notifySending}</span>
+            </>
+          ) : (
+            <span>{isTr ? "Erken Kayıt Ol (+500 Coin)" : d.notifyBtn}</span>
+          )}
+        </button>
+      </div>
+      {status === "error" && errorMsg && (
+        <div className="flex items-center gap-1.5 text-xs text-coral">
+          <AlertCircle size={13} />
+          <span>{errorMsg}</span>
+        </div>
+      )}
+    </form>
+  );
+};
+
+export const DownloadPanel = ({ compact = false }) => {
+  const { t } = useLanguage();
+  const d = t.download;
+  const anyLive = hasAnyStoreLive();
 
   const renderStoreBadge = (type) => {
     const isIos = type === "ios";
@@ -113,7 +321,6 @@ export const DownloadPanel = ({ compact = false }) => {
 
   return (
     <div className={`grid ${compact ? "grid-cols-1" : "md:grid-cols-12"} gap-6 items-center`}>
-      {/* QR Code Block */}
       <div className={`${compact ? "" : "md:col-span-5"} flex flex-col items-center text-center`}>
         <div className="p-4 rounded-2xl bg-white shadow-card border border-white/20">
           <QRCodeSVG
@@ -137,7 +344,6 @@ export const DownloadPanel = ({ compact = false }) => {
         </div>
       </div>
 
-      {/* Store Status & Early Access Form */}
       <div className={`${compact ? "" : "md:col-span-7"} text-start space-y-5`}>
         <div>
           <p className="text-sm text-inkMuted leading-relaxed">
@@ -149,64 +355,12 @@ export const DownloadPanel = ({ compact = false }) => {
           </div>
         </div>
 
-        {/* Early Access Email Form */}
         <div className="pt-4 border-t border-borderSlate">
           <div className="flex items-center gap-2 text-xs font-display font-bold text-ink mb-2.5">
             <Mail size={14} className="text-gold" />
             <span>{d.notifyTitle}</span>
           </div>
-
-          {status === "success" ? (
-            <div className="flex items-start gap-2.5 rounded-xl bg-emerald/15 border border-emerald/35 p-3.5 text-xs font-semibold text-emerald">
-              <CheckCircle2 size={16} className="shrink-0 mt-0.5" />
-              <span>{d.notifySuccess}</span>
-            </div>
-          ) : (
-            <form onSubmit={handleNotify} className="space-y-2.5">
-              {/* Honeypot */}
-              <input
-                type="text"
-                name="_honey"
-                value={honeypot}
-                onChange={(e) => setHoneypot(e.target.value)}
-                tabIndex={-1}
-                autoComplete="off"
-                className="hidden"
-                aria-hidden="true"
-              />
-              <div className="flex flex-col sm:flex-row gap-2">
-                <input
-                  type="email"
-                  required
-                  maxLength={120}
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder={d.notifyPlaceholder}
-                  className="flex-1 bg-canvas border border-borderSlate focus:border-brandBlue rounded-xl px-3.5 py-2.5 text-sm text-ink placeholder:text-inkSubtle outline-none transition-colors"
-                />
-                <button
-                  type="submit"
-                  disabled={status === "loading"}
-                  className="inline-flex items-center justify-center gap-2 bg-brandBlue hover:bg-brandBlueHover disabled:opacity-60 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition-colors shadow-glowBlue shrink-0"
-                >
-                  {status === "loading" ? (
-                    <>
-                      <Loader2 size={14} className="animate-spin" />
-                      <span>{d.notifySending}</span>
-                    </>
-                  ) : (
-                    <span>{d.notifyBtn}</span>
-                  )}
-                </button>
-              </div>
-              {status === "error" && errorMsg && (
-                <div className="flex items-center gap-1.5 text-xs text-coral">
-                  <AlertCircle size={13} />
-                  <span>{errorMsg}</span>
-                </div>
-              )}
-            </form>
-          )}
+          <WaitlistForm />
         </div>
       </div>
     </div>

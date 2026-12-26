@@ -5,11 +5,13 @@ import { LanguageProvider } from "./context/LanguageContext";
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import MatchSimulator from "./components/MatchSimulator";
 import Features from "./components/Features";
 import PassportPlayground from "./components/PassportPlayground";
 import Preview from "./components/Preview";
 import FAQSection from "./components/FAQSection";
 import SecuritySection from "./components/SecuritySection";
+import EarlyAccessSection from "./components/EarlyAccessSection";
 import CTA from "./components/CTA";
 import Footer from "./components/Footer";
 import DownloadModal from "./components/DownloadModal";
@@ -21,6 +23,8 @@ import SafetyStandards from "./pages/SafetyStandards";
 import TermsOfService from "./pages/TermsOfService";
 import SmartDownload from "./pages/SmartDownload";
 import ShareProfileLanding from "./pages/ShareProfileLanding";
+import PressKit from "./pages/PressKit";
+import IdiomsGuide from "./pages/IdiomsGuide";
 
 const PageWrapper = ({ children }) => (
   <motion.div
@@ -47,11 +51,13 @@ const AnimatedRoutes = ({ onOpenDownload }) => {
                 <Navbar onOpenDownload={onOpenDownload} />
                 <main>
                   <Hero onOpenDownload={onOpenDownload} />
+                  <MatchSimulator />
                   <Features />
                   <PassportPlayground />
                   <Preview />
                   <FAQSection />
                   <SecuritySection />
+                  <EarlyAccessSection />
                   <CTA onOpenDownload={onOpenDownload} />
                 </main>
                 <Footer />
@@ -81,6 +87,22 @@ const AnimatedRoutes = ({ onOpenDownload }) => {
           element={
             <PageWrapper>
               <SafetyStandards />
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/press"
+          element={
+            <PageWrapper>
+              <PressKit />
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/idioms"
+          element={
+            <PageWrapper>
+              <IdiomsGuide />
             </PageWrapper>
           }
         />
