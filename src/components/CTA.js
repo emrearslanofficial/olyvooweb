@@ -1,44 +1,83 @@
 import React from "react";
+import { ArrowRight } from "lucide-react";
 import MotionWrapper from "./MotionWrapper";
+import { useLanguage } from "../context/LanguageContext";
 
 const CTA = () => {
+  const { t } = useLanguage();
+
   return (
-    <section
-      id="download"
-      className="py-20 relative overflow-hidden scroll-mt-24 bg-gradient-to-b from-darkBg via-darkBg to-olyvooPurple/10"
-    >
+    <section id="download" className="py-16 md:py-24 scroll-mt-16 bg-canvas">
       <MotionWrapper>
-      {/* 🔮 Glow Background */}
-      <div className="absolute inset-0 flex justify-center items-center -z-10">
-        <div className="w-[400px] h-[400px] bg-gradient-to-r from-olyvooPurple to-olyvooBlue rounded-full blur-[180px] opacity-20"></div>
-      </div>
+        <div className="max-w-6xl mx-auto px-5">
+          <div className="rounded-3xl bg-surface border border-brandBlue/40 px-7 py-10 md:px-12 md:py-14 shadow-cardHover relative overflow-hidden">
+            <div
+              className="mask-world-map absolute inset-y-0 right-0 w-[560px] bg-brandBlue/15 pointer-events-none"
+              style={{
+                WebkitMaskImage: "url('/assets/world-map.png')",
+                maskImage: "url('/assets/world-map.png')",
+              }}
+            />
+            <div
+              className="absolute -top-28 -left-24 w-96 h-96 rounded-full pointer-events-none"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(0,71,255,0.28) 0%, transparent 70%)",
+              }}
+            />
+            <div
+              className="absolute -bottom-24 right-10 w-80 h-80 rounded-full pointer-events-none"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(229,180,74,0.16) 0%, transparent 70%)",
+              }}
+            />
 
-      <div className="max-w-5xl mx-auto px-6 text-center">
-        <h3 className="text-3xl md:text-4xl font-bold text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.6)]">
-          Join Olyvoo Today
-        </h3>
-        <p className="mt-3 text-gray-300 text-lg max-w-xl mx-auto">
-          Be part of the new generation of global connections — meet, match, and
-          chat with people from all around the world.
-        </p>
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+              <div className="max-w-xl">
+                <span className="inline-block text-xs font-display font-bold uppercase tracking-widest text-gold mb-2">
+                  {t.cta.eyebrow}
+                </span>
+                <h3 className="font-display text-3xl md:text-4xl font-extrabold text-ink tracking-tight leading-tight">
+                  {t.cta.title}
+                </h3>
+                <p className="mt-3 text-inkMuted text-sm md:text-base leading-relaxed">
+                  {t.cta.description}
+                </p>
+              </div>
 
-        {/* 🚀 Call To Action Buttons */}
-        <div className="mt-10 flex flex-wrap justify-center items-center gap-4">
-          <a
-            href="#"
-            className="px-8 py-3 rounded-full font-semibold text-white bg-gradient-to-r from-olyvooPurple to-olyvooBlue hover:opacity-90 hover:scale-105 transition-all duration-300 shadow-[0_0_15px_rgba(127,0,255,0.6)]"
-          >
-            Join Now
-          </a>
-
-          <a
-            href="#"
-            className="px-8 py-3 rounded-full font-semibold text-white border border-white/20 hover:border-white/50 hover:scale-105 transition-all duration-300"
-          >
-            Learn More
-          </a>
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <a
+                  href="#home"
+                  className="hover:-translate-y-0.5 transition-transform duration-200 rounded-xl overflow-hidden shadow-card"
+                >
+                  <img
+                    src="/appstore-badge.svg"
+                    alt="Download on the App Store"
+                    className="h-12"
+                  />
+                </a>
+                <a
+                  href="#home"
+                  className="hover:-translate-y-0.5 transition-transform duration-200 rounded-xl overflow-hidden shadow-card"
+                >
+                  <img
+                    src="/playstore-badge.svg"
+                    alt="Get it on Google Play"
+                    className="h-12"
+                  />
+                </a>
+                <a
+                  href="#preview"
+                  className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-ink bg-canvas/70 border border-borderSlate hover:bg-canvas hover:border-slate-600 transition-colors"
+                >
+                  <span>{t.cta.secondaryBtn}</span>
+                  <ArrowRight size={15} />
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
       </MotionWrapper>
     </section>
   );

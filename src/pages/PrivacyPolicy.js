@@ -1,174 +1,195 @@
 import React from "react";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, ArrowLeft, Globe } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 const Section = ({ title, children }) => (
-  <div className="mb-8">
-    <h2 className="text-xl font-semibold text-white mb-3 flex items-center gap-2">
-      <span className="w-1.5 h-5 rounded-full bg-gradient-to-b from-olyvooPurple to-olyvooBlue inline-block" />
+  <div className="mb-6 pb-6 border-b border-borderSlate last:border-b-0 last:mb-0 last:pb-0">
+    <h2 className="font-display text-base font-bold text-ink mb-2 flex items-center gap-2">
+      <span className="w-1.5 h-4 rounded-full bg-brandBlueLight inline-block" />
       {title}
     </h2>
-    <div className="text-gray-400 leading-relaxed space-y-2 text-sm">{children}</div>
+    <div className="text-inkMuted leading-relaxed space-y-2 text-sm">
+      {children}
+    </div>
   </div>
 );
 
 const PrivacyPolicy = () => {
+  const { lang, setLang, t } = useLanguage();
+  const p = t.privacy;
+
   return (
-    <section className="min-h-screen bg-darkBg text-white px-6 py-16">
+    <section className="min-h-screen bg-canvas text-ink px-5 py-12">
       <Helmet>
-        <title>Privacy Policy – Olyvoo</title>
+        <title>{p.title} – Olyvoo</title>
         <meta
           name="description"
-          content="Privacy Policy for Olyvoo and Kelime Simyası apps. Learn how we collect and use your personal data."
+          content="Privacy Policy for Olyvoo. Learn how we collect and use your personal data."
         />
       </Helmet>
 
-      {/* Glow */}
-      <div className="fixed inset-0 pointer-events-none -z-10 flex justify-center items-start pt-32">
-        <div className="w-[500px] h-[500px] bg-gradient-to-r from-olyvooPurple to-olyvooBlue rounded-full blur-[180px] opacity-10" />
-      </div>
-
       <div className="max-w-3xl mx-auto">
-        {/* Back link */}
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-gray-400 hover:text-white text-sm mb-10 transition"
-        >
-          ← Back to Home
-        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-inkMuted hover:text-ink text-xs font-semibold px-3 py-1.5 rounded-xl bg-surface border border-borderSlate transition-colors"
+          >
+            <ArrowLeft size={14} />
+            <span>{p.backHome}</span>
+          </Link>
 
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-3">
-          <img src="/logo.png" alt="Olyvoo Logo" className="w-10 h-10 object-contain" />
-          <h1 className="text-3xl font-bold">Privacy Policy</h1>
-        </div>
-        <div className="flex items-center gap-2 mb-10 text-gray-500 text-sm">
-          <ShieldCheck size={15} />
-          <span>Last updated: June 14, 2026</span>
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5 text-inkSubtle text-xs font-medium">
+              <ShieldCheck size={14} className="text-emerald" />
+              <span>{p.lastUpdated}</span>
+            </div>
+
+            <div className="inline-flex items-center bg-surface border border-borderSlate rounded-xl p-0.5">
+              <Globe size={12} className="text-inkSubtle ml-2 mr-1" />
+              <button
+                type="button"
+                onClick={() => setLang("tr")}
+                className={`px-2 py-0.5 rounded-lg text-[11px] font-bold transition-colors ${
+                  lang === "tr"
+                    ? "bg-brandBlue text-white"
+                    : "text-inkMuted hover:text-ink"
+                }`}
+              >
+                TR
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang("en")}
+                className={`px-2 py-0.5 rounded-lg text-[11px] font-bold transition-colors ${
+                  lang === "en"
+                    ? "bg-brandBlue text-white"
+                    : "text-inkMuted hover:text-ink"
+                }`}
+              >
+                EN
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
-          <p className="text-gray-400 text-sm leading-relaxed mb-8">
-            This Privacy Policy describes how Emmedya collects, uses, and protects user data within the{" "}
-            <strong className="text-white">Olyvoo</strong>,{" "}
-            <strong className="text-white">BilBileBilirsen Bilgi Yarışı</strong>, and{" "}
-            <strong className="text-white">Kelime Simyası: Harf Birleştir</strong> applications. By using our
-            applications, you agree to the terms described in this policy.
+        <div className="flex items-center gap-3 mb-6">
+          <img
+            src="/assets/logo.png"
+            alt="Olyvoo Logo"
+            className="w-10 h-10 object-cover rounded-xl"
+          />
+          <div>
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-ink">
+              {p.title}
+            </h1>
+            <p className="text-xs text-inkSubtle">{p.subtitle}</p>
+          </div>
+        </div>
+
+        <div className="bg-surface border border-borderSlate rounded-3xl p-6 sm:p-8 shadow-card">
+          <p className="text-inkMuted text-sm leading-relaxed mb-6 pb-6 border-b border-borderSlate">
+            {p.intro1}{" "}
+            <strong className="text-ink font-semibold">Olyvoo</strong>{" "}
+            {p.intro2}
           </p>
 
-          <Section title="Information We Collect">
-            <p>Our applications may collect the following types of data:</p>
-            <ul className="list-disc ml-5 space-y-1 mt-2">
-              <li>Email address (when signing in via Google Sign-In)</li>
-              <li>Display name and profile photo (retrieved from your Google account)</li>
-              <li>In-app game progress and statistics</li>
-              <li>In-app purchase history</li>
-              <li>Device information and app usage data (for analytics purposes)</li>
+          <Section title={p.s1Title}>
+            <p>{p.s1Desc}</p>
+            <ul className="list-disc ml-5 space-y-1 mt-1.5">
+              {p.s1Items.map((item, idx) => (
+                <li key={idx}>{item}</li>
+              ))}
             </ul>
           </Section>
 
-          <Section title="How We Use Your Information">
+          <Section title={p.s2Title}>
             <ul className="list-disc ml-5 space-y-1">
-              <li>Creating and managing your account</li>
-              <li>Securely storing and synchronizing your game progress</li>
-              <li>Processing in-app purchase transactions</li>
-              <li>Improving app performance and user experience</li>
-              <li>Complying with legal obligations</li>
+              {p.s2Items.map((item, idx) => (
+                <li key={idx}>{item}</li>
+              ))}
             </ul>
           </Section>
 
-          <Section title="Third-Party Services">
-            <p>Our applications use the following third-party services:</p>
-            <ul className="list-disc ml-5 space-y-1 mt-2">
+          <Section title={p.s3Title}>
+            <p>{p.s3Desc}</p>
+            <ul className="list-disc ml-5 space-y-1 mt-1.5">
               <li>
-                <strong className="text-white">Google Firebase</strong> – authentication, database, and analytics
+                <strong className="text-ink font-semibold">
+                  Google Firebase
+                </strong>{" "}
+                – {p.s3Firebase}
               </li>
               <li>
-                <strong className="text-white">Google AdMob</strong> – ad delivery (optional, based on user
-                preference)
+                <strong className="text-ink font-semibold">Google AdMob</strong>{" "}
+                – {p.s3Admob}
               </li>
               <li>
-                <strong className="text-white">Google Play Billing</strong> – in-app purchases
+                <strong className="text-ink font-semibold">
+                  Google Play Billing
+                </strong>{" "}
+                – {p.s3Billing}
               </li>
             </ul>
             <p className="mt-2">
-              These services operate under their own privacy policies. For more details, please review the{" "}
+              {p.s3Footer}{" "}
               <a
                 href="https://policies.google.com/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-olyvooBlue hover:underline"
+                className="text-brandBlueLight font-medium hover:underline"
               >
-                Google Privacy Policy
+                {p.s3Link}
               </a>
               .
             </p>
           </Section>
 
-          <Section title="Data Security">
-            <p>
-              Your data is stored in encrypted form on Google Firebase's secure infrastructure. Reasonable technical
-              measures are in place to protect against unauthorized access, modification, or disclosure. However, no
-              electronic transmission method or storage system is 100% secure.
-            </p>
+          <Section title={p.s4Title}>
+            <p>{p.s4Desc}</p>
           </Section>
 
-          <Section title="Children's Privacy">
-            <p>
-              Our applications are not directed at children under the age of 13. We do not knowingly collect
-              personal data from children under 13. If we become aware that such data has been collected, it will
-              be deleted immediately.
-            </p>
+          <Section title={p.s5Title}>
+            <p>{p.s5Desc}</p>
           </Section>
 
-          <Section title="Account & Data Deletion">
-            <p>
-              You may request the deletion of all data associated with your account using the pages below:
-            </p>
-            <div className="mt-3 flex flex-wrap gap-3">
+          <Section title={p.s6Title}>
+            <p>{p.s6Desc}</p>
+            <div className="mt-3 flex flex-wrap gap-2.5">
               <Link
                 to="/delete-account"
-                className="inline-block bg-white/10 hover:bg-white/20 border border-white/10 text-white text-sm px-4 py-2 rounded-lg transition"
+                className="inline-block bg-canvas hover:bg-surfaceElevated border border-borderSlate text-ink text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors"
               >
-                Delete Olyvoo Account
-              </Link>
-              <Link
-                to="/delete-kelime-account"
-                className="inline-block bg-white/10 hover:bg-white/20 border border-white/10 text-white text-sm px-4 py-2 rounded-lg transition"
-              >
-                Delete Kelime Simyası Account
+                {p.deleteOlyvoo}
               </Link>
             </div>
           </Section>
 
-          <Section title="Changes to This Policy">
-            <p>
-              We may update this Privacy Policy from time to time. When significant changes are made, the "Last
-              updated" date at the top of this page will be revised. Continued use of the application after changes
-              constitutes your acceptance of the updated policy.
-            </p>
+          <Section title={p.s7Title}>
+            <p>{p.s7Desc}</p>
           </Section>
 
-          <Section title="Contact Us">
-            <p>If you have any questions about this Privacy Policy, please reach out to us:</p>
-            <p className="mt-2">
-              <strong className="text-white">Email:</strong>{" "}
+          <Section title={p.s8Title}>
+            <p>{p.s8Desc}</p>
+            <p className="mt-1.5">
+              <strong className="text-ink font-semibold">{p.emailLabel}</strong>{" "}
               <a
-                href="mailto:support@olyvoo.com"
-                className="text-olyvooBlue hover:underline"
+                href="mailto:support@olyvoo.net"
+                className="text-brandBlueLight font-medium hover:underline"
               >
-                support@olyvoo.com
+                support@olyvoo.net
               </a>
             </p>
             <p className="mt-1">
-              <strong className="text-white">Developer:</strong> Emmedya
+              <strong className="text-ink font-semibold">{p.devLabel}</strong>{" "}
+              Emmedya
             </p>
           </Section>
         </div>
 
-        <p className="text-center text-gray-600 text-xs mt-8">
-          © {new Date().getFullYear()} Olyvoo · Developed by Emmedya
+        <p className="text-center text-inkSubtle text-xs mt-6">
+          © {new Date().getFullYear()} Olyvoo · {p.copyright}
         </p>
       </div>
     </section>

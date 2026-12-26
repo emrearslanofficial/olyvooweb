@@ -1,41 +1,43 @@
-name: Olyvoo Auto Deploy
+name: Olyvoo Cloudflare Deploy
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    name: Build & Deploy to Cloudflare Workers
     runs-on: ubuntu-latest
     steps:
-      - name: Kodu Çek
-        uses: actions/checkout@v4 # v4'e güncelledim
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Node.js Kur
-        uses: actions/setup-node@v4 # v4'e güncelledim
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
 
-      - name: Build Al
-        run: |
-          npm install
-          npm run build
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build React app
+        run: npm run build
         env:
-          CI: false # Uyarılar build'i durdurmasın diye
+          CI: false
 
-      - name: AWS Kimlik Tanımla
-        uses: aws-actions/configure-aws-credentials@v4 # v4'e güncelledim
+      - name: Deploy to Cloudflare Workers Static Assets
+        uses: cloudflare/wrangler-action@v3
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: eu-central-1
-
-      - name: S3'e Gönder
-        run: |
-          # ✅ BURAYI 'build/' YAPTIK (React projelerinde klasör budur)
-          aws s3 sync build/ s3://olyvoo-landing --delete
-
-      - name: CloudFront Önbelleğini Temizle
-        run: |
-          aws cloudfront create-invalidation --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

@@ -2,4 +2,8 @@ node_modules
 .next
 out
 build
+dist
+.wrangler
+.dev.vars
+*.zip
 .env*.local

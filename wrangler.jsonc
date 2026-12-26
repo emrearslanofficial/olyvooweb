@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "olyvoo-web",
+  "compatibility_date": "2026-12-26",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./build",
+    "not_found_handling": "single-page-application",
+    "html_handling": "auto-trailing-slash"
+  }
+  // Bind custom domains (olyvoo.com / www.olyvoo.com) via Cloudflare Dashboard
+  // Workers & Pages -> olyvoo-web -> Settings -> Domains & Routes, or uncomment below once DNS is active:
+  // "routes": [
+  //   { "pattern": "olyvoo.com", "custom_domain": true },
+  //   { "pattern": "www.olyvoo.com", "custom_domain": true }
+  // ]
+}

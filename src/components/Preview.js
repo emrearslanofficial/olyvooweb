@@ -1,52 +1,121 @@
-import React from "react";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { CheckCircle2 } from "lucide-react";
 import MotionWrapper from "./MotionWrapper";
-
-const screens = [
-  { src: "/screens/2.png", alt: "Filter", title: "Home", description: "Unleash your creativity with filters." },
-  { src: "/screens/3.png", alt: "Match", title: "Match", description: "Matching with people." },
-  { src: "/screens/4.png", alt: "Match", title: "Match", description: "A match has been found." },
-  { src: "/screens/5.png", alt: "Chat", title: "Chat", description: "Chat without any language barriers." },
-  { src: "/screens/6.png", alt: "Explore", title: "Explore", description: "Find communities." },
-];
+import { useLanguage } from "../context/LanguageContext";
 
 const Preview = () => {
-  return (
-    <section id="preview" className="py-16 scroll-mt-24 bg-white/5">
-      <MotionWrapper>
-        <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-2xl md:text-3xl font-bold text-center text-white">
-            App Preview
-          </h2>
-          <p className="text-gray-400 text-center mt-2 max-w-xl mx-auto text-sm">
-            Take a closer look at Olyvoo — where chat, connection, and culture come together.
-          </p>
+  const { t } = useLanguage();
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const screens = t.preview.screens;
+  const active = screens[selectedIndex] || screens[0];
 
-          {/* ✅ 5 Kartı Yan Yana Sığdıran Grid Yapısı */}
-          <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            {screens.map((screen, index) => (
-              <div 
-                key={index}
-                className="rounded-xl border border-white/5 p-2.5 bg-[#0a0a0a]/60 hover:bg-[#0a0a0a]/80 transition-all flex flex-col items-center"
-              >
-                <div className="w-full rounded-lg overflow-hidden border border-white/10 aspect-[9/16] bg-black flex items-center justify-center relative">
-                  <img
-                    src={process.env.PUBLIC_URL + screen.src}
-                    alt={screen.alt}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
+  return (
+    <section
+      id="preview"
+      className="py-16 md:py-24 scroll-mt-16 bg-canvas border-b border-borderSlate/70"
+    >
+      <div className="max-w-6xl mx-auto px-5">
+        <MotionWrapper>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <span className="text-xs font-display font-bold uppercase tracking-widest text-brandBlueLight">
+                {t.preview.eyebrow}
+              </span>
+              <h2 className="mt-2 font-display text-3xl md:text-4xl font-extrabold text-ink tracking-tight">
+                {t.preview.title}
+              </h2>
+            </div>
+            <p className="text-inkMuted text-sm md:text-base max-w-md leading-relaxed">
+              {t.preview.subtitle}
+            </p>
+          </div>
+        </MotionWrapper>
+
+        {/* Spotlight Active Screen */}
+        <div className="rounded-3xl bg-surface border border-borderSlate p-6 sm:p-8 lg:p-10 shadow-card mb-6">
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-5 flex justify-center min-w-0">
+              <div className="w-full max-w-[290px] rounded-3xl overflow-hidden border border-brandBlue/30 bg-canvas shadow-cardHover">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={active.src}
+                    src={active.src}
+                    alt={active.title}
+                    initial={{ opacity: 0, scale: 0.97 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.97 }}
+                    transition={{ duration: 0.25 }}
+                    className="w-full h-auto block"
                   />
-                </div>
-                <h3 className="text-center text-white mt-3 font-semibold text-sm">
-                  {screen.title}
-                </h3>
-                <p className="text-center text-gray-500 text-[11px] mt-1 px-1 line-clamp-2">
-                  {screen.description}
-                </p>
+                </AnimatePresence>
               </div>
-            ))}
+            </div>
+
+            <div className="lg:col-span-7">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={active.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <span className="inline-block font-mono text-xs font-bold text-brandBlueLight bg-brandBlue/15 border border-brandBlue/30 px-2.5 py-1 rounded-lg mb-4">
+                    {active.id} / 06
+                  </span>
+                  <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-ink">
+                    {active.title}
+                  </h3>
+                  <p className="mt-3 text-inkMuted text-sm sm:text-base leading-relaxed max-w-xl">
+                    {active.desc}
+                  </p>
+                  <ul className="mt-6 space-y-2.5">
+                    {active.bullets.map((b) => (
+                      <li
+                        key={b}
+                        className="flex items-center gap-2.5 text-sm font-semibold text-ink"
+                      >
+                        <CheckCircle2
+                          size={16}
+                          className="text-emerald shrink-0"
+                        />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Compact Tab Selector */}
+              <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                {screens.map((sc, idx) => {
+                  const isActive = idx === selectedIndex;
+                  return (
+                    <button
+                      key={sc.id}
+                      type="button"
+                      onClick={() => setSelectedIndex(idx)}
+                      className={`text-left px-3.5 py-3 rounded-xl border transition-all ${
+                        isActive
+                          ? "bg-brandBlue/15 border-brandBlue text-ink shadow-subtle"
+                          : "bg-canvasAlt border-borderSlate text-inkMuted hover:text-ink hover:border-slate-600"
+                      }`}
+                    >
+                      <div className="text-[10px] font-mono font-bold text-brandBlueLight">
+                        {sc.id}
+                      </div>
+                      <div className="text-xs sm:text-sm font-display font-bold mt-0.5 truncate">
+                        {sc.shortTitle}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
-      </MotionWrapper>
+      </div>
     </section>
   );
 };

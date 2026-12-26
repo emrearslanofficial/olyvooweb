@@ -1,63 +1,87 @@
 import React from "react";
-import { Instagram, Linkedin, Music2 } from "lucide-react";
+import { Instagram, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
-import MotionWrapper from "./MotionWrapper";
+import { useLanguage } from "../context/LanguageContext";
 
 const Footer = () => {
+  const { t } = useLanguage();
+
   return (
-    <footer className="py-12 scroll-mt-24 border-t border-white/10 bg-darkBg text-center text-gray-400 relative overflow-hidden">
-      <MotionWrapper>
-      {/* ✨ Glow Background */}
-      <div className="absolute inset-0 flex justify-center items-center -z-10">
-        <div className="w-[300px] h-[300px] bg-gradient-to-r from-olyvooPurple to-olyvooBlue rounded-full blur-[160px] opacity-10"></div>
+    <footer className="py-10 border-t border-borderSlate bg-canvasAlt text-inkMuted">
+      <div className="max-w-6xl mx-auto px-5">
+        <div className="flex flex-col md:flex-row md:items-start justify-between gap-8 pb-8 border-b border-borderSlate/70">
+          <div className="max-w-sm">
+            <div className="flex items-center gap-2.5">
+              <img
+                src="/assets/logo.png"
+                alt="Olyvoo Logo"
+                className="w-7 h-7 rounded-lg object-cover"
+              />
+              <span className="text-lg font-display font-extrabold text-ink">
+                Olyvoo
+              </span>
+            </div>
+            <p className="mt-3 text-xs leading-relaxed text-inkMuted">
+              {t.footer.tagline}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-x-6 gap-y-3 text-xs font-semibold">
+            <a href="#features" className="hover:text-ink transition-colors">
+              {t.footer.features}
+            </a>
+            <a href="#preview" className="hover:text-ink transition-colors">
+              {t.footer.preview}
+            </a>
+            <a href="#security" className="hover:text-ink transition-colors">
+              {t.footer.security}
+            </a>
+            <Link
+              to="/privacy-policy"
+              className="hover:text-ink transition-colors"
+            >
+              {t.footer.privacy}
+            </Link>
+            <Link
+              to="/delete-account"
+              className="hover:text-ink transition-colors"
+            >
+              {t.footer.deleteAccount}
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <a
+              href="https://instagram.com/olyvooapp"
+              className="w-9 h-9 rounded-xl border border-borderSlate bg-surface flex items-center justify-center text-inkMuted hover:text-ink hover:border-brandBlue/50 transition-colors"
+              aria-label="Instagram"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Instagram size={16} />
+            </a>
+            <a
+              href="mailto:support@olyvoo.net"
+              className="w-9 h-9 rounded-xl border border-borderSlate bg-surface flex items-center justify-center text-inkMuted hover:text-ink hover:border-brandBlue/50 transition-colors"
+              aria-label={t.footer.contactLabel}
+            >
+              <Mail size={16} />
+            </a>
+          </div>
+        </div>
+
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-inkSubtle">
+          <p>
+            © {new Date().getFullYear()} Olyvoo · {t.footer.rights}
+          </p>
+          <a
+            href="mailto:support@olyvoo.net"
+            className="hover:text-ink transition-colors"
+          >
+            support@olyvoo.net
+          </a>
+        </div>
       </div>
-
-      <div className="max-w-7xl mx-auto px-6 flex flex-col items-center gap-6">
-        {/* 🌐 Logo & Brand */}
-        <div className="flex items-center gap-2">
-          <img src="/logo.png" alt="Olyvoo Logo" className="w-7 h-7" />
-          <h1 className="text-xl font-semibold text-white">Olyvoo</h1>
-        </div>
-
-        {/* 🔗 Social Links */}
-        <div className="flex gap-6">
-          <a
-            href="https://instagram.com/olyvooapp"
-            className="text-gray-400 hover:text-white transition transform hover:scale-110"
-            aria-label="Instagram"
-            target="_blank"
-          >
-            <Instagram size={22} />
-          </a>
-          <a
-            href="#"
-            className="text-gray-400 hover:text-white transition transform hover:scale-110"
-            aria-label="TikTok"
-          >
-            <Music2 size={22} />
-          </a>
-          <a
-            href="#"
-            className="text-gray-400 hover:text-white transition transform hover:scale-110"
-            aria-label="LinkedIn"
-          >
-            <Linkedin size={22} />
-          </a>
-        </div>
-
-        {/* 📄 Nav Links */}
-        <div className="flex gap-4 text-sm">
-          <Link to="/privacy-policy" className="text-gray-500 hover:text-white transition">
-            Privacy Policy
-          </Link>
-        </div>
-
-        {/* 📄 Copyright */}
-        <p className="text-sm text-gray-500">
-          © {new Date().getFullYear()} Olyvoo · by Emmedya
-        </p>
-      </div>
-      </MotionWrapper>
     </footer>
   );
 };
