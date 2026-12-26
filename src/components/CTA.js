@@ -3,11 +3,11 @@ import { ArrowRight } from "lucide-react";
 import MotionWrapper from "./MotionWrapper";
 import { useLanguage } from "../context/LanguageContext";
 
-const CTA = () => {
+const CTA = ({ onOpenDownload }) => {
   const { t } = useLanguage();
 
   return (
-    <section id="download" className="py-16 md:py-24 scroll-mt-16 bg-canvas">
+    <section id="download" className="py-16 md:py-24 scroll-mt-16 bg-canvasAlt">
       <MotionWrapper>
         <div className="max-w-6xl mx-auto px-5">
           <div className="rounded-3xl bg-surface border border-brandBlue/40 px-7 py-10 md:px-12 md:py-14 shadow-cardHover relative overflow-hidden">
@@ -47,26 +47,30 @@ const CTA = () => {
               </div>
 
               <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <a
-                  href="#home"
-                  className="hover:-translate-y-0.5 transition-transform duration-200 rounded-xl overflow-hidden shadow-card"
+                <button
+                  type="button"
+                  onClick={onOpenDownload}
+                  className="hover:-translate-y-0.5 transition-transform duration-200 rounded-xl overflow-hidden shadow-card focus:outline-none focus:ring-2 focus:ring-brandBlue"
+                  aria-label="Download on the App Store"
                 >
                   <img
                     src="/appstore-badge.svg"
                     alt="Download on the App Store"
                     className="h-12"
                   />
-                </a>
-                <a
-                  href="#home"
-                  className="hover:-translate-y-0.5 transition-transform duration-200 rounded-xl overflow-hidden shadow-card"
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenDownload}
+                  className="hover:-translate-y-0.5 transition-transform duration-200 rounded-xl overflow-hidden shadow-card focus:outline-none focus:ring-2 focus:ring-brandBlue"
+                  aria-label="Get it on Google Play"
                 >
                   <img
                     src="/playstore-badge.svg"
                     alt="Get it on Google Play"
                     className="h-12"
                   />
-                </a>
+                </button>
                 <a
                   href="#preview"
                   className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-ink bg-canvas/70 border border-borderSlate hover:bg-canvas hover:border-slate-600 transition-colors"

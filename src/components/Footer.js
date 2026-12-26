@@ -2,12 +2,13 @@ import React from "react";
 import { Instagram, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
+import { STORE_CONFIG } from "../config/storeConfig";
 
 const Footer = () => {
   const { t } = useLanguage();
 
   return (
-    <footer className="py-10 border-t border-borderSlate bg-canvasAlt text-inkMuted">
+    <footer className="py-10 border-t border-borderSlate bg-canvas text-inkMuted">
       <div className="max-w-6xl mx-auto px-5">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-8 pb-8 border-b border-borderSlate/70">
           <div className="max-w-sm">
@@ -26,16 +27,22 @@ const Footer = () => {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-x-6 gap-y-3 text-xs font-semibold">
+          <div className="flex flex-wrap gap-x-5 gap-y-3 text-xs font-semibold">
             <a href="#features" className="hover:text-ink transition-colors">
               {t.footer.features}
             </a>
             <a href="#preview" className="hover:text-ink transition-colors">
               {t.footer.preview}
             </a>
-            <a href="#security" className="hover:text-ink transition-colors">
-              {t.footer.security}
-            </a>
+            <Link to="/go" className="hover:text-ink transition-colors">
+              {t.footer.smartLink}
+            </Link>
+            <Link to="/safety" className="hover:text-ink transition-colors">
+              {t.footer.safety}
+            </Link>
+            <Link to="/terms" className="hover:text-ink transition-colors">
+              {t.footer.terms}
+            </Link>
             <Link
               to="/privacy-policy"
               className="hover:text-ink transition-colors"
@@ -52,7 +59,7 @@ const Footer = () => {
 
           <div className="flex items-center gap-2.5">
             <a
-              href="https://instagram.com/olyvooapp"
+              href={STORE_CONFIG.INSTAGRAM_URL}
               className="w-9 h-9 rounded-xl border border-borderSlate bg-surface flex items-center justify-center text-inkMuted hover:text-ink hover:border-brandBlue/50 transition-colors"
               aria-label="Instagram"
               target="_blank"
@@ -61,7 +68,7 @@ const Footer = () => {
               <Instagram size={16} />
             </a>
             <a
-              href="mailto:support@olyvoo.net"
+              href={`mailto:${STORE_CONFIG.SUPPORT_EMAIL}`}
               className="w-9 h-9 rounded-xl border border-borderSlate bg-surface flex items-center justify-center text-inkMuted hover:text-ink hover:border-brandBlue/50 transition-colors"
               aria-label={t.footer.contactLabel}
             >
@@ -75,10 +82,10 @@ const Footer = () => {
             © {new Date().getFullYear()} Olyvoo · {t.footer.rights}
           </p>
           <a
-            href="mailto:support@olyvoo.net"
+            href={`mailto:${STORE_CONFIG.SUPPORT_EMAIL}`}
             className="hover:text-ink transition-colors"
           >
-            support@olyvoo.net
+            {STORE_CONFIG.SUPPORT_EMAIL}
           </a>
         </div>
       </div>

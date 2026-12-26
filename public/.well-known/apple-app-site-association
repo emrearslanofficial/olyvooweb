@@ -1,0 +1,22 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "BAM3497C4K.com.olyvoo.olyvoo",
+        "paths": [
+          "/u/*",
+          "/passport/*",
+          "/invite/*",
+          "/go",
+          "/download"
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "BAM3497C4K.com.olyvoo.olyvoo"
+    ]
+  }
+}

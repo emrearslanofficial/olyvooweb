@@ -1,9 +1,10 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Globe2, Sparkles, Award, ArrowRight } from "lucide-react";
+import { Globe2, Sparkles, Award, ArrowRight, Radio } from "lucide-react";
+import WorldFlightRadar from "./WorldFlightRadar";
 import { useLanguage } from "../context/LanguageContext";
 
-const Hero = () => {
+const Hero = ({ onOpenDownload }) => {
   const { lang, t } = useLanguage();
 
   return (
@@ -11,27 +12,21 @@ const Hero = () => {
       id="home"
       className="relative pt-28 pb-16 md:pt-32 md:pb-24 overflow-hidden border-b border-borderSlate/70 bg-canvas"
     >
-      {/* Atmospheric World Map Silhouette & Studio Lighting */}
+      {/* Live Animated World Flight Radar Backdrop */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div
-          className="mask-world-map absolute -top-10 left-1/2 -translate-x-1/2 w-[1120px] h-[560px] bg-brandBlue/20 opacity-60"
-          style={{
-            WebkitMaskImage: "url('/assets/world-map.png')",
-            maskImage: "url('/assets/world-map.png')",
-          }}
-        />
+        <WorldFlightRadar className="absolute -top-6 left-1/2 -translate-x-1/2 w-[1180px] max-w-none h-[580px] opacity-65" />
         <div
           className="absolute -top-40 -left-32 w-[620px] h-[620px] rounded-full"
           style={{
             background:
-              "radial-gradient(circle, rgba(0,71,255,0.28) 0%, rgba(46,107,255,0.08) 46%, transparent 72%)",
+              "radial-gradient(circle, rgba(0,71,255,0.26) 0%, rgba(46,107,255,0.08) 46%, transparent 72%)",
           }}
         />
         <div
           className="absolute top-28 -right-40 w-[520px] h-[520px] rounded-full"
           style={{
             background:
-              "radial-gradient(circle, rgba(229,180,74,0.14) 0%, transparent 68%)",
+              "radial-gradient(circle, rgba(229,180,74,0.13) 0%, transparent 68%)",
           }}
         />
       </div>
@@ -43,7 +38,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: "easeOut" }}
-            className="lg:col-span-7 min-w-0 text-left"
+            className="lg:col-span-7 min-w-0 text-start"
           >
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-brandBlue/35 mb-6 shadow-subtle">
               <span className="w-2 h-2 rounded-full bg-emerald shadow-[0_0_8px_#10B981]" />
@@ -65,26 +60,30 @@ const Hero = () => {
 
             {/* Store Badges + Explore CTA */}
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a
-                href="#download"
-                className="hover:-translate-y-0.5 transition-transform duration-200 rounded-xl overflow-hidden shadow-card"
+              <button
+                type="button"
+                onClick={onOpenDownload}
+                className="hover:-translate-y-0.5 transition-transform duration-200 rounded-xl overflow-hidden shadow-card focus:outline-none focus:ring-2 focus:ring-brandBlue"
+                aria-label="Download on the App Store"
               >
                 <img
                   src="/appstore-badge.svg"
                   alt="Download on the App Store"
                   className="h-12"
                 />
-              </a>
-              <a
-                href="#download"
-                className="hover:-translate-y-0.5 transition-transform duration-200 rounded-xl overflow-hidden shadow-card"
+              </button>
+              <button
+                type="button"
+                onClick={onOpenDownload}
+                className="hover:-translate-y-0.5 transition-transform duration-200 rounded-xl overflow-hidden shadow-card focus:outline-none focus:ring-2 focus:ring-brandBlue"
+                aria-label="Get it on Google Play"
               >
                 <img
                   src="/playstore-badge.svg"
                   alt="Get it on Google Play"
                   className="h-12"
                 />
-              </a>
+              </button>
               <a
                 href="#preview"
                 className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold text-ink bg-surface hover:bg-surfaceElevated border border-borderSlate transition-colors"
@@ -94,8 +93,13 @@ const Hero = () => {
               </a>
             </div>
 
+            <div className="mt-3.5 inline-flex items-center gap-2 text-[11px] font-semibold text-gold/90">
+              <Radio size={12} className="text-emerald" />
+              <span>{t.hero.radarLabel}</span>
+            </div>
+
             {/* Key Product Metrics */}
-            <div className="mt-10 pt-7 border-t border-borderSlate/80 grid grid-cols-3 gap-4 max-w-lg">
+            <div className="mt-8 pt-7 border-t border-borderSlate/80 grid grid-cols-3 gap-4 max-w-lg">
               <div>
                 <div className="flex items-center gap-1.5 text-ink font-display font-extrabold text-xl sm:text-2xl">
                   <Globe2 size={18} className="text-brandBlueLight shrink-0" />
@@ -134,7 +138,6 @@ const Hero = () => {
             className="lg:col-span-5 min-w-0 relative flex justify-center"
           >
             <div className="relative w-full max-w-[330px]">
-              {/* Soft backlight glow */}
               <div
                 className="absolute inset-4 -z-10 rounded-full blur-3xl opacity-55"
                 style={{
@@ -143,7 +146,6 @@ const Hero = () => {
                 }}
               />
 
-              {/* Crisp showcase poster card (no duplicate overlays covering text) */}
               <div className="rounded-3xl overflow-hidden border border-brandBlue/35 bg-surface shadow-cardHover">
                 <img
                   src={`/showcase/${lang}/02.jpg`}

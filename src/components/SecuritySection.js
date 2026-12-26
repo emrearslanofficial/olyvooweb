@@ -13,7 +13,7 @@ const SecuritySection = () => {
   return (
     <section
       id="security"
-      className="py-16 md:py-20 scroll-mt-16 bg-canvasAlt border-b border-borderSlate/70"
+      className="py-16 md:py-20 scroll-mt-16 bg-canvas border-b border-borderSlate/70"
     >
       <div className="max-w-6xl mx-auto px-5">
         <MotionWrapper>
@@ -55,11 +55,25 @@ const SecuritySection = () => {
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link
+            to="/safety"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald bg-emerald/10 hover:bg-emerald/20 border border-emerald/35 px-4 py-2.5 rounded-xl transition-colors"
+          >
+            <span>{s.safetyLink}</span>
+            <ArrowUpRight size={14} />
+          </Link>
+          <Link
             to="/privacy-policy"
             className="inline-flex items-center gap-1.5 text-xs font-bold text-ink bg-surface hover:bg-surfaceElevated border border-borderSlate px-4 py-2.5 rounded-xl transition-colors"
           >
             <span>{s.privacyLink}</span>
             <ArrowUpRight size={14} className="text-brandBlueLight" />
+          </Link>
+          <Link
+            to="/terms"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-inkMuted hover:text-ink bg-surface hover:bg-surfaceElevated border border-borderSlate px-4 py-2.5 rounded-xl transition-colors"
+          >
+            <span>{s.termsLink}</span>
+            <ArrowUpRight size={14} className="text-inkSubtle" />
           </Link>
           <Link
             to="/delete-account"

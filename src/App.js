@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { LanguageProvider } from "./context/LanguageContext";
@@ -6,13 +6,21 @@ import { LanguageProvider } from "./context/LanguageContext";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Features from "./components/Features";
+import PassportPlayground from "./components/PassportPlayground";
 import Preview from "./components/Preview";
+import FAQSection from "./components/FAQSection";
 import SecuritySection from "./components/SecuritySection";
 import CTA from "./components/CTA";
 import Footer from "./components/Footer";
+import DownloadModal from "./components/DownloadModal";
+
 import DeleteAccount from "./pages/DeleteAccount";
 import DeleteKelimeAccount from "./pages/DeleteKelimeSimyaAccount";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import SafetyStandards from "./pages/SafetyStandards";
+import TermsOfService from "./pages/TermsOfService";
+import SmartDownload from "./pages/SmartDownload";
+import ShareProfileLanding from "./pages/ShareProfileLanding";
 
 const PageWrapper = ({ children }) => (
   <motion.div
@@ -25,24 +33,26 @@ const PageWrapper = ({ children }) => (
   </motion.div>
 );
 
-const AnimatedRoutes = () => {
+const AnimatedRoutes = ({ onOpenDownload }) => {
   const location = useLocation();
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" initial={false}>
       <Routes location={location} key={location.pathname}>
         <Route
           path="/"
           element={
             <PageWrapper>
               <div className="bg-canvas text-ink min-h-screen w-full overflow-x-hidden font-inter selection:bg-brandBlue selection:text-white">
-                <Navbar />
+                <Navbar onOpenDownload={onOpenDownload} />
                 <main>
-                  <Hero />
+                  <Hero onOpenDownload={onOpenDownload} />
                   <Features />
+                  <PassportPlayground />
                   <Preview />
+                  <FAQSection />
                   <SecuritySection />
-                  <CTA />
+                  <CTA onOpenDownload={onOpenDownload} />
                 </main>
                 <Footer />
               </div>
@@ -50,6 +60,62 @@ const AnimatedRoutes = () => {
           }
         />
 
+        <Route
+          path="/go"
+          element={
+            <PageWrapper>
+              <SmartDownload />
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/download"
+          element={
+            <PageWrapper>
+              <SmartDownload />
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/safety"
+          element={
+            <PageWrapper>
+              <SafetyStandards />
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/terms"
+          element={
+            <PageWrapper>
+              <TermsOfService />
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/u/:handle"
+          element={
+            <PageWrapper>
+              <ShareProfileLanding onOpenDownload={onOpenDownload} />
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/passport/:handle"
+          element={
+            <PageWrapper>
+              <ShareProfileLanding onOpenDownload={onOpenDownload} />
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/invite/:handle"
+          element={
+            <PageWrapper>
+              <ShareProfileLanding onOpenDownload={onOpenDownload} />
+            </PageWrapper>
+          }
+        />
         <Route
           path="/delete-account"
           element={
@@ -81,10 +147,16 @@ const AnimatedRoutes = () => {
 };
 
 function App() {
+  const [downloadOpen, setDownloadOpen] = useState(false);
+
   return (
     <LanguageProvider>
       <Router>
-        <AnimatedRoutes />
+        <AnimatedRoutes onOpenDownload={() => setDownloadOpen(true)} />
+        <DownloadModal
+          isOpen={downloadOpen}
+          onClose={() => setDownloadOpen(false)}
+        />
       </Router>
     </LanguageProvider>
   );

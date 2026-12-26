@@ -19,6 +19,18 @@
     overflow-x: hidden;
   }
 
+  html[lang="ar"] body,
+  html[lang="ar"] .font-display,
+  html[lang="ar"] .font-inter {
+    font-family: 'Cairo', 'Inter', sans-serif;
+  }
+
+  html[lang="zh-CN"] body,
+  html[lang="zh-CN"] .font-display,
+  html[lang="zh-CN"] .font-inter {
+    font-family: 'Noto Sans SC', 'Inter', sans-serif;
+  }
+
   ::selection {
     background-color: #2E6BFF;
     color: #FFFFFF;
@@ -51,4 +63,41 @@
   background: rgba(16, 18, 24, 0.96);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+}
+
+@keyframes radarPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.radar-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radarPulse 2.8s ease-out infinite;
+}
+
+@keyframes arcDash {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.flight-arc-dash {
+  animation: arcDash 2.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-ping,
+  .flight-arc-dash {
+    animation: none;
+  }
 }
