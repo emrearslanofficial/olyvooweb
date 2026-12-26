@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Menu, X, ArrowUpRight, Globe, ChevronDown, Check } from "lucide-react";
 import CountryFlag, { getCountryForLang } from "./CountryFlag";
+import AnnouncementBanner from "./AnnouncementBanner";
 import { useLanguage } from "../context/LanguageContext";
 
 const Navbar = ({ onOpenDownload }) => {
@@ -49,6 +50,7 @@ const Navbar = ({ onOpenDownload }) => {
           : "bg-canvas/45 backdrop-blur-md border-b border-transparent"
       }`}
     >
+      <AnnouncementBanner />
       <div className="max-w-6xl mx-auto flex justify-between items-center px-5 h-16">
         <a href="#home" className="flex items-center gap-2.5 group shrink-0">
           <img

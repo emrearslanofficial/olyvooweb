@@ -1,6 +1,5 @@
 // Single source of truth for Olyvoo store links, deep links & metadata.
-// When iOS App Store and Google Play go live, simply paste the store URLs below.
-// Leaving them empty shows the "Coming Soon + Early Access Notify" experience.
+// Managed directly from the local Olyvoo Admin Panel (/dashboard/website).
 
 export const STORE_CONFIG = {
   APP_STORE_URL: "",
@@ -13,6 +12,15 @@ export const STORE_CONFIG = {
   SUPPORT_EMAIL: "support@olyvoo.com",
   INSTAGRAM_URL: "https://instagram.com/olyvooapp",
   COMPANY_NAME: "Emmedya",
+  ANNOUNCEMENT: {
+    enabled: false,
+    type: "launch",
+    textTr: "",
+    textEn: "",
+    ctaLabelTr: "",
+    ctaLabelEn: "",
+    ctaHref: "",
+  },
 };
 
 export const hasAnyStoreLive = () =>
