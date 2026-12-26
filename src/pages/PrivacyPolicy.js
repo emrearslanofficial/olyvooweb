@@ -175,10 +175,10 @@ const PrivacyPolicy = () => {
             <p className="mt-1.5">
               <strong className="text-ink font-semibold">{p.emailLabel}</strong>{" "}
               <a
-                href="mailto:support@olyvoo.net"
+                href="mailto:support@olyvoo.com"
                 className="text-brandBlueLight font-medium hover:underline"
               >
-                support@olyvoo.net
+                support@olyvoo.com
               </a>
             </p>
             <p className="mt-1">

@@ -10,7 +10,7 @@ export const STORE_CONFIG = {
   ANDROID_PACKAGE: "com.olyvoo.app",
   IOS_BUNDLE_ID: "com.olyvoo.olyvoo",
   IOS_TEAM_ID: "BAM3497C4K",
-  SUPPORT_EMAIL: "support@olyvoo.net",
+  SUPPORT_EMAIL: "support@olyvoo.com",
   INSTAGRAM_URL: "https://instagram.com/olyvooapp",
   COMPANY_NAME: "Emmedya",
 };

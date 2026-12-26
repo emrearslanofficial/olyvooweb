@@ -151,7 +151,7 @@ const trLegal = {
       "Güvenlik nedeniyle lütfen yeni bir talep göndermeden önce birkaç saniye bekleyin.",
     receivedTitle: "Silme Talebiniz Alındı",
     receivedDesc:
-      "Talebiniz Veri Koruma Ekibimize (support@olyvoo.net) iletildi. En geç 30 gün içinde işleme alınacaktır.",
+      "Talebiniz Veri Koruma Ekibimize (support@olyvoo.com) iletildi. En geç 30 gün içinde işleme alınacaktır.",
     refLabel: "Referans Kodu",
     summaryAccount: "Hesap E-postası",
     summaryScope: "İşlem Kapsamı",
@@ -190,7 +190,7 @@ const trLegal = {
       },
       {
         title: "6. Çocuk Güvenliği İletişim Noktası",
-        body: "Acil güvenlik bildirimleri, çocuk güvenliği soruları veya yasal talepler için doğrudan support@olyvoo.net adresinden Çocuk Güvenliği ve Uyumluluk Ekibimize ulaşabilirsiniz. Bildirimlerinize kullanıcı ID, ekran görüntüsü (uygunsa) ve tarih bilgisi eklemeniz incelemeyi hızlandırır.",
+        body: "Acil güvenlik bildirimleri, çocuk güvenliği soruları veya yasal talepler için doğrudan support@olyvoo.com adresinden Çocuk Güvenliği ve Uyumluluk Ekibimize ulaşabilirsiniz. Bildirimlerinize kullanıcı ID, ekran görüntüsü (uygunsa) ve tarih bilgisi eklemeniz incelemeyi hızlandırır.",
       },
     ],
     contactCta: "Acil Güvenlik Bildirimi Gönder",
@@ -233,7 +233,7 @@ const trLegal = {
       },
       {
         title: "8. İletişim",
-        body: "Bu Kullanım Şartları hakkında her türlü soru için support@olyvoo.net adresinden bize ulaşabilirsiniz.",
+        body: "Bu Kullanım Şartları hakkında her türlü soru için support@olyvoo.com adresinden bize ulaşabilirsiniz.",
       },
     ],
   },
@@ -346,7 +346,7 @@ const enLegal = {
       "For security, please wait a few seconds before submitting another request.",
     receivedTitle: "Deletion Request Submitted",
     receivedDesc:
-      "Your request has been forwarded to our Data Protection Team (support@olyvoo.net). It will be processed within 30 days.",
+      "Your request has been forwarded to our Data Protection Team (support@olyvoo.com). It will be processed within 30 days.",
     refLabel: "Reference ID",
     summaryAccount: "Account",
     summaryScope: "Request Scope",
@@ -385,7 +385,7 @@ const enLegal = {
       },
       {
         title: "6. Child Safety Point of Contact",
-        body: "For urgent safety reports, CSAE/CSAM concerns, or regulatory inquiries, contact our Trust & Safety Team directly at support@olyvoo.net. Including the relevant User ID, timestamp, and context helps accelerate review.",
+        body: "For urgent safety reports, CSAE/CSAM concerns, or regulatory inquiries, contact our Trust & Safety Team directly at support@olyvoo.com. Including the relevant User ID, timestamp, and context helps accelerate review.",
       },
     ],
     contactCta: "Send Urgent Safety Report",
@@ -428,7 +428,7 @@ const enLegal = {
       },
       {
         title: "8. Contact",
-        body: "If you have questions about these Terms of Use, please contact support@olyvoo.net.",
+        body: "If you have questions about these Terms of Use, please contact support@olyvoo.com.",
       },
     ],
   },

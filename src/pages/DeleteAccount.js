@@ -73,7 +73,7 @@ const DeleteAccount = () => {
 
     try {
       const response = await fetch(
-        "https://formsubmit.co/ajax/support@olyvoo.net",
+        "https://formsubmit.co/ajax/support@olyvoo.com",
         {
           method: "POST",
           signal: controller.signal,
@@ -411,7 +411,7 @@ const DeleteAccount = () => {
           <div className="mt-6 pt-5 border-t border-borderSlate text-center">
             <p className="text-inkSubtle text-xs mb-2">{d.policyNote}</p>
             <p className="text-xs font-semibold text-ink">
-              {d.devBy} · support@olyvoo.net
+              {d.devBy} · support@olyvoo.com
             </p>
           </div>
         </div>
