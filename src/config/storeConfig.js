@@ -13,12 +13,12 @@ export const STORE_CONFIG = {
   INSTAGRAM_URL: "https://instagram.com/olyvooapp",
   COMPANY_NAME: "Emmedya",
   ANNOUNCEMENT: {
-    enabled: false,
+    enabled: true,
     type: "launch",
-    textTr: "",
-    textEn: "",
-    ctaLabelTr: "",
-    ctaLabelEn: "",
+    textTr: "Deneme",
+    textEn: "Hello",
+    ctaLabelTr: "Deneme",
+    ctaLabelEn: "Hello",
     ctaHref: "",
   },
 };
